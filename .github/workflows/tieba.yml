@@ -3,7 +3,11 @@ name: Daily Tieba Sign-In
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 22 * * *'  # UTC 22:30 = 北京时间次日 06:30
+    - cron: '30 22,2,6,10,14,18 * * *'  # 每 4 小时尝试一次；GitHub 的 schedule 可能延迟或丢弃，多次运行可兜底
+
+concurrency:
+  group: tieba-signin
+  cancel-in-progress: false
 
 jobs:
   signin:
@@ -34,4 +38,3 @@ jobs:
       actions: write
     steps:
       - uses: liskin/gh-workflow-keepalive@v1
-
